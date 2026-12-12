@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 -   The minimum PHP version is 8.2.
+-   Requires `psr-mock/http-message-implementation` 1.1, and with it `psr/http-message` 1.1 or newer.
 
 ## [1.0.0] - 2023-27-03
 
