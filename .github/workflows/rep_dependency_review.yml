@@ -1,5 +1,7 @@
 name: "Dependency Review"
-on: [pull_request_target]
+
+on:
+  pull_request: {}
 
 permissions:
   contents: read
@@ -7,8 +9,8 @@ permissions:
 jobs:
   dependency-review:
     runs-on: ubuntu-latest
+
     steps:
-      - name: "Checkout Repository"
-        uses: actions/checkout@v3
-      - name: "Dependency Review"
-        uses: actions/dependency-review-action@v2
+      - uses: actions/checkout@v7
+
+      - uses: actions/dependency-review-action@v5

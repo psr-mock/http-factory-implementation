@@ -4,17 +4,27 @@ declare(strict_types=1);
 
 namespace PsrMock\Psr17;
 
+use Override;
+
 use Psr\Http\Message\{RequestFactoryInterface, RequestInterface, UriInterface};
 
 use PsrMock\Psr7\{Request, Uri};
+
 use function is_string;
 
 final class RequestFactory implements RequestFactoryInterface
 {
     /**
+     * @psalm-suppress MixedArgument
+     */
+    #[Override]
+    public function createRequest(string $method, mixed $uri): RequestInterface
+    {
+        return new Request($method, $this->parseUri($uri));
+    }
+
+    /**
      * @psalm-suppress RedundantCast
-     *
-     * @param string|UriInterface $uri
      */
     private function parseUri(UriInterface | string $uri): UriInterface
     {
@@ -34,10 +44,5 @@ final class RequestFactory implements RequestFactoryInterface
         }
 
         return $uri;
-    }
-
-    public function createRequest(string $method, $uri): RequestInterface
-    {
-        return new Request($method, $this->parseUri($uri));
     }
 }

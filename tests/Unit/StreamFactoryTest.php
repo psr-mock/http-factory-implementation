@@ -1,18 +1,19 @@
 <?php
 
-use PsrMock\Psr17\StreamFactory;
-use Psr\Http\Message\StreamFactoryInterface;
-use Psr\Http\Message\StreamInterface;
+declare(strict_types=1);
 
-beforeEach(function () {
+use Psr\Http\Message\{StreamFactoryInterface, StreamInterface};
+use PsrMock\Psr17\StreamFactory;
+
+beforeEach(function (): void {
     $this->streamFactory = new StreamFactory();
 });
 
-it('should implement the StreamFactoryInterface', function () {
+it('should implement the StreamFactoryInterface', function (): void {
     expect($this->streamFactory)->toBeInstanceOf(StreamFactoryInterface::class);
 });
 
-it('should create a new stream from a string', function () {
+it('should create a new stream from a string', function (): void {
     $string = 'Hello, world!';
     $stream = $this->streamFactory->createStream($string);
 
@@ -23,7 +24,7 @@ it('should create a new stream from a string', function () {
         ->toBe($string);
 });
 
-it('should create a new stream from a file', function () {
+it('should create a new stream from a file', function (): void {
     $file = __DIR__ . '/StreamFactoryTest.tmp';
     $stream = $this->streamFactory->createStreamFromFile($file, 'w');
 
@@ -34,8 +35,8 @@ it('should create a new stream from a file', function () {
         ->toBe($file);
 });
 
-it('should create a new stream from a resource', function () {
-    $resource = fopen('php://memory', 'r+');
+it('should create a new stream from a resource', function (): void {
+    $resource = fopen('php://memory', 'r+b');
     fwrite($resource, 'Hello, world!');
 
     $stream = $this->streamFactory->createStreamFromResource($resource);
@@ -49,13 +50,17 @@ it('should create a new stream from a resource', function () {
     fclose($resource);
 });
 
-it('throws an exception when the file cannot be opened', function () {
+it('throws an exception when the file cannot be opened', function (): void {
     $this->streamFactory->createStreamFromFile('invalid-file');
-})->throws(\RuntimeException::class, 'Could not open file: invalid-file');
+})->throws(RuntimeException::class, 'Could not open file: invalid-file');
 
-it('throws an exception when the resource cannot be read', function () {
-    $resource = fopen('php://memory', 'r');
+it('throws an exception when the resource cannot be read', function (): void {
+    $resource = fopen('php://memory', 'rb');
     fclose($resource);
 
     $this->streamFactory->createStreamFromResource($resource);
-})->throws(\RuntimeException::class, 'Could not read from resource');
+})->throws(RuntimeException::class, 'Could not read from resource');
+
+it('throws an exception when the resource is not a stream', function (): void {
+    $this->streamFactory->createStreamFromResource(stream_context_create());
+})->throws(RuntimeException::class, 'Could not read from resource');

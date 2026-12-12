@@ -1,19 +1,20 @@
 <?php
 
-use PsrMock\Psr17\ResponseFactory;
-use Psr\Http\Message\ResponseFactoryInterface;
-use Psr\Http\Message\ResponseInterface;
+declare(strict_types=1);
 
-beforeEach(function () {
+use Psr\Http\Message\{ResponseFactoryInterface, ResponseInterface};
+use PsrMock\Psr17\ResponseFactory;
+
+beforeEach(function (): void {
     $this->factory = new ResponseFactory();
 });
 
-it('should implement the ResponseFactoryInterface', function () {
+it('should implement the ResponseFactoryInterface', function (): void {
     expect($this->factory)
         ->toBeInstanceOf(ResponseFactoryInterface::class);
 });
 
-it('should create a new response with a status code', function () {
+it('should create a new response with a status code', function (): void {
     $response = $this->factory->createResponse(418);
 
     expect($response)
@@ -23,7 +24,7 @@ it('should create a new response with a status code', function () {
         ->toBe(418);
 });
 
-it('should create a new response with headers', function () {
+it('should create a new response with headers', function (): void {
     $headers = ['Content-Type' => 'application/json'];
     $response = $this->factory->createResponse(200)->withHeader('Content-Type', 'application/json');
 
@@ -37,7 +38,7 @@ it('should create a new response with headers', function () {
         ->toBe(['application/json']);
 });
 
-it('should create a new response with a body', function () {
+it('should create a new response with a body', function (): void {
     $body = 'Hello, world!';
     $response = $this->factory->createResponse(200);
     $response->getBody()->write($body);
