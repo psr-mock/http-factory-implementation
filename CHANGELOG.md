@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+-   The minimum PHP version is 8.5, the oldest supported `psr/http-message` release is 2.0, and `psr-mock/http-message-implementation` 1.2 is required. Composer keeps projects on older PHP versions on 1.1.
+-   The factories now delegate to [psr-components/http-factory](https://github.com/psr-components/http-factory) for URI parsing and for opening files and resources, and still return `PsrMock\Psr7` objects. Their methods and exception messages are unchanged. New code should use psr-components directly; this package remains as a transition layer.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

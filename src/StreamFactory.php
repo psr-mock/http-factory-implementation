@@ -6,16 +6,24 @@ namespace PsrMock\Psr17;
 
 use Override;
 use Psr\Http\Message\{StreamFactoryInterface, StreamInterface};
+use PsrComponents\Http\Factory\HttpFactory;
 use PsrMock\Psr7\Stream;
 use RuntimeException;
-
 use Throwable;
 
-use function is_resource;
+use function is_string;
 use function sprintf;
+use function stream_get_contents;
 
-final class StreamFactory implements StreamFactoryInterface
+final readonly class StreamFactory implements StreamFactoryInterface
 {
+    private HttpFactory $factory;
+
+    public function __construct()
+    {
+        $this->factory = new HttpFactory();
+    }
+
     #[Override]
     public function createStream(string $content = ''): StreamInterface
     {
@@ -25,29 +33,29 @@ final class StreamFactory implements StreamFactoryInterface
     #[Override]
     public function createStreamFromFile(string $filename, string $mode = 'r'): StreamInterface
     {
-        $stream = @fopen($filename, $mode);
-
-        if (false === $stream) {
-            throw new RuntimeException(sprintf('Could not open file: %s', $filename));
+        try {
+            $stream = $this->factory->createStreamFromFile($filename, $mode);
+        } catch (Throwable $throwable) {
+            throw new RuntimeException(sprintf('Could not open file: %s', $filename), 0, $throwable);
         }
 
-        return new Stream($stream);
+        return new Stream($stream->detach());
     }
 
     #[Override]
     public function createStreamFromResource(mixed $resource): StreamInterface
     {
-        $stream = false;
-
         try {
-            $stream = is_resource($resource) ? stream_get_contents($resource, null, 0) : false;
-        } catch (Throwable) {
+            $this->factory->createStreamFromResource($resource);
+            $contents = stream_get_contents($resource, null, 0);
+        } catch (Throwable $throwable) {
+            throw new RuntimeException('Could not read from resource', 0, $throwable);
         }
 
-        if (false === $stream) {
+        if (! is_string($contents)) {
             throw new RuntimeException('Could not read from resource');
         }
 
-        return new Stream($stream);
+        return new Stream($contents);
     }
 }
