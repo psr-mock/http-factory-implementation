@@ -6,9 +6,12 @@ This library is primarily intended for use in libraries like SDKs that consume P
 
 This package is part of the [PSR Mock](https://github.com/psr-mock) suite of mocking libraries.
 
+> [!NOTE]
+> PSR Mock is now a thin layer over [psr-components](https://github.com/psr-components/psr-components), which replaces it. This package keeps working for existing test suites; for new code, use [psr-components/http-factory](https://github.com/psr-components/http-factory) directly.
+
 ## Requirements
 
--   PHP 8.2+
+-   PHP 8.5+
 -   Composer 2.0+
 
 ## Installation
