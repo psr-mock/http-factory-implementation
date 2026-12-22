@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
 ### Changed
 
 -   The minimum PHP version is 8.5, the oldest supported `psr/http-message` release is 2.0, and `psr-mock/http-message-implementation` 1.2 is required. Composer keeps projects on older PHP versions on 1.1.
