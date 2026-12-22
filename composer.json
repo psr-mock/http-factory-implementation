@@ -19,10 +19,11 @@
     ],
     "homepage": "https://github.com/psr-mock/http-factory-implementation",
     "require": {
-        "php": "^8.2",
-        "psr-mock/http-message-implementation": "^1.1",
+        "php": "^8.5",
+        "psr-components/http-factory": "^0.11 || ^1.0",
+        "psr-mock/http-message-implementation": "^1.2",
         "psr/http-factory": "^1.0",
-        "psr/http-message": "^1.1 || ^2.0"
+        "psr/http-message": "^2.0"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
